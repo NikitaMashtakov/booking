@@ -1,0 +1,74 @@
+/* src/shared/ui/AsyncAutocomplete/AsyncAutocomplete.module.css */
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3142;
+  background: #121725;
+  color: #e7ecf3;
+  outline: none;
+}
+.input:focus {
+  border-color: #7c5cff;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15);
+}
+.spinner {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 2px solid #2a3142;
+  border-top-color: #7c5cff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background: #0f1115;
+  border: 1px solid #23293a;
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.item {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #e7ecf3;
+}
+.item:hover,
+.itemActive {
+  background: #171b24;
+}
+.noResults {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background: #0f1115;
+  border: 1px solid #23293a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #9aa3b2;
+}
+.label {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #000;
+}

@@ -1,0 +1,88 @@
+/* src/shared/ui/Input/Input.module.css */
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fullWidth {
+  width: 100%;
+}
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.label {
+  font-size: 12px;
+  color: #9aa3b2;
+}
+.requiredMark {
+  color: #ef4444;
+  font-size: 12px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  border: 1px solid #2a3142;
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+.fieldError {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+}
+.fieldDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.fieldReadOnly {
+  background: #11151f;
+}
+
+.sm {
+  height: 36px;
+}
+.md {
+  height: 42px;
+}
+.lg {
+  height: 48px;
+}
+
+.iconLeft,
+.iconRight {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 100%;
+  color: #9aa3b2;
+}
+
+.input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  color: #e7ecf3;
+  border: none;
+  outline: none;
+  padding: 0 12px;
+  font: inherit;
+}
+.inputWithLeft {
+  padding-left: 0;
+}
+.inputWithRight {
+  padding-right: 0;
+}
+
+.helpText {
+  font-size: 12px;
+  color: #9aa3b2;
+  margin-top: 2px;
+}
+.helpTextError {
+  color: #fda4af;
+}
