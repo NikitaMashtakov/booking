@@ -1,12 +1,15 @@
-import { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router";
-import s from "./SearchBar.module.css";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import DateRangePickerInput from "../../../shared/ui/DateRangePicker/DateRangePickerInput";
-import { searchCities, type CityOption } from "shared/api/geo/searchCities";
-import { AsyncAutocomplete } from "shared/ui/AsyncAutocomplete/AsyncAutocomplete/AsyncAutocomplete";
-import { QuantityDropdown } from "shared/ui/quantity-dropdown/QuantityDropdown";
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router';
+import s from './SearchBar.module.css';
+import 'react-date-range/dist/styles.css';
+import 'react-date-range/dist/theme/default.css';
+import DateRangePickerInput from '../../../shared/ui/DateRangePicker/DateRangePickerInput';
+import { searchCities, type CityOption } from 'shared/api/geo/searchCities';
+import { AsyncAutocomplete } from 'shared/ui/AsyncAutocomplete/AsyncAutocomplete/AsyncAutocomplete';
+import { QuantityDropdown } from 'shared/ui/quantity-dropdown/QuantityDropdown';
+import { SearchParams, setLastSearch } from 'entities/property/model/propertiesSlice';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from 'app/store';
 
 type SearchBarProps = {
   initialValues?: {
@@ -21,30 +24,28 @@ type SearchBarProps = {
 export function SearchBar({ initialValues }: SearchBarProps = {}) {
   const navigate = useNavigate();
   const location = useLocation();
-
+  const dispatch = useDispatch<AppDispatch>();
   // Initialize from URL parameters if on search results page
   useEffect(() => {
-    if (location.pathname === "/search") {
+    if (location.pathname === '/search') {
       const params = new URLSearchParams(location.search);
-      const city = params.get("city");
-      const country = params.get("country");
-      const startDate = params.get("startDate");
-      const endDate = params.get("endDate");
-      const guests = params.get("guests");
+      const city = params.get('city');
+      const country = params.get('country');
+      const startDate = params.get('startDate');
+      const endDate = params.get('endDate');
+      const guests = params.get('guests');
 
       if (city || country) {
         setLocationQuery(`${city}, ${country}`);
-        setSelectedCity({ city: city || "", country: country || "" });
+        setSelectedCity({ city: city || '', country: country || '' });
       }
-      if (startDate)
-        setDates((prev) => ({ ...prev, startDate: new Date(startDate) }));
-      if (endDate)
-        setDates((prev) => ({ ...prev, endDate: new Date(endDate) }));
+      if (startDate) setDates((prev) => ({ ...prev, startDate: new Date(startDate) }));
+      if (endDate) setDates((prev) => ({ ...prev, endDate: new Date(endDate) }));
       if (guests) setGuests(Number(guests));
     }
   }, [location.pathname, location.search]);
 
-  const [locationQuery, setLocationQuery] = useState("");
+  const [locationQuery, setLocationQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState<{
     city: string;
     country: string;
@@ -61,19 +62,20 @@ export function SearchBar({ initialValues }: SearchBarProps = {}) {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const params = new URLSearchParams({
-      city: selectedCity?.city || "",
-      country: selectedCity?.country || "",
-      startDate: dates.startDate?.toISOString() || "",
-      endDate: dates.endDate?.toISOString() || "",
+      city: selectedCity?.city || '',
+      country: selectedCity?.country || '',
+      startDate: dates.startDate?.toISOString() || '',
+      endDate: dates.endDate?.toISOString() || '',
       guests: String(guests),
-      page: "1", // Reset to first page on new search
+      page: '1', // Reset to first page on new search
     });
+    dispatch(setLastSearch(params as SearchParams));
     navigate(`/search?${params.toString()}`);
   }
 
   return (
     <form className={s.row} onSubmit={onSubmit}>
-      <AsyncAutocomplete<CityOption["value"]>
+      <AsyncAutocomplete<CityOption['value']>
         value={locationQuery}
         onValueChange={setLocationQuery}
         fetchOptions={searchCities}
